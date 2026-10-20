@@ -199,8 +199,8 @@ private:
 工业级机器人普遍采用 **EtherCAT（以太网控制自动化技术）**。
 
 ### 1. EtherCAT 与 Linux 内核交互机制
-+- **报文飞读飞写（Processing on the fly）**：单一以太网帧穿过所有从站伺服驱动器，各从站硬件芯片（ESC）在报文流过瞬间直接提取命令并写入编码器反馈，总线利用率 > 90%。
-+- **分布式时钟（Distributed Clocks, DC）**：
+- **报文飞读飞写（Processing on the fly）**：单一以太网帧穿过所有从站伺服驱动器，各从站硬件芯片（ESC）在报文流过瞬间直接提取命令并写入编码器反馈，总线利用率 > 90%。
+- **分布式时钟（Distributed Clocks, DC）**：
   EtherCAT 主站（运行于 Linux PREEMPT_RT）定期计算传输传播延迟，将所有伺服驱动器的硬件时钟同步到 **小于 1 微秒** 的确定性误差内！
 
 ### 2. SOEM 主站与 `ros2_control` 结合架构

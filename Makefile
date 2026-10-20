@@ -83,9 +83,13 @@ lint: ## 检查 Python 与 C++ 代码规范
 	python3 -m py_compile demos/launch_demo/launch/*.py
 	python3 -m py_compile demos/cpp_composition_demo/launch/*.py
 	python3 -m py_compile demos/multimedia_av_demo/scripts/*.py
+	python3 -m py_compile demos/multimedia_av_demo/launch/*.py
 	python3 -m py_compile demos/teleop_cockpit_demo/teleop_cockpit_demo/*.py
 	python3 -m py_compile demos/teleop_cockpit_demo/launch/*.py
-	python3 -m py_compile demos/multimedia_av_demo/launch/*.py
+	python3 -m py_compile demos/livekit_teleop_demo/*.py
+	python3 -m py_compile demos/robot_simulation_demo/robot_simulation_demo/*.py
+	python3 -m py_compile demos/robot_simulation_demo/launch/*.py
+	python3 -m py_compile scripts/*.py
 	@echo ">>> 代码语法检查全部通过！"
 
 clean: ## 清理 colcon 构建缓存与中间产物 (build, install, log)

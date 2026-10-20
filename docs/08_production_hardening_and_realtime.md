@@ -70,8 +70,8 @@ sudo cyclictest -p 80 -t5 -n -a -m -l 1000000
 标准 C 运行库的 `glibc malloc` 采用复杂的多箱双向链表与红黑树管理堆块。在存在内存碎片的情况下，`malloc()` 搜索合适空闲块的耗时是不可预测的（Non-deterministic），这在硬实时系统中是致命隐患。
 
 **TLSF（Two-Level Segregated Fit）** 是专为硬实时嵌入式系统设计的两级隔离自适应内存分配器：
-+- **确定性时间复杂度**：无论是分配还是释放，其算法时间复杂度严格恒定为 $O(1)$（几微秒内执行完毕）。
-+- **碎片率极低**：通过两级位图（Bitmaps）索引空闲块，配合 CPU 的硬件位扫描指令（如 x86 `bsfl` 或 ARM `clz`）实现纳秒级检索。
+- **确定性时间复杂度**：无论是分配还是释放，其算法时间复杂度严格恒定为 $O(1)$（几微秒内执行完毕）。
+- **碎片率极低**：通过两级位图（Bitmaps）索引空闲块，配合 CPU 的硬件位扫描指令（如 x86 `bsfl` 或 ARM `clz`）实现纳秒级检索。
 
 在 ROS 2 中可通过 `tlsf_cpp` 为执行器注入实时自定义分配器：
 ```cpp
@@ -96,10 +96,10 @@ int main(int argc, char *argv[]) {
 ```text
 GRUB_CMDLINE_LINUX_DEFAULT="isolcpus=2,3 nohz_full=2,3 rcu_nocbs=2,3 irqaffinity=0,1"
 ```
-+- `isolcpus=2,3`：从 Linux 通用进程调度器中剥离 CPU 2 和 3，普通用户进程与后台守护服务绝不会被调度到这两个核心上。
-+- `nohz_full=2,3`：当核心上仅运行单个实时任务时，彻底关闭该核心的硬件时钟中断（Tickless Mode），彻底消除系统调度时钟抖动。
-+- `rcu_nocbs=2,3`：将 RCU 回调推送到核心 0 和 1 上执行。
-+- `irqaffinity=0,1`：将所有网卡、显卡与外设硬件中断绑定到核心 0 和 1。
+- `isolcpus=2,3`：从 Linux 通用进程调度器中剥离 CPU 2 和 3，普通用户进程与后台守护服务绝不会被调度到这两个核心上。
+- `nohz_full=2,3`：当核心上仅运行单个实时任务时，彻底关闭该核心的硬件时钟中断（Tickless Mode），彻底消除系统调度时钟抖动。
+- `rcu_nocbs=2,3`：将 RCU 回调推送到核心 0 和 1 上执行。
+- `irqaffinity=0,1`：将所有网卡、显卡与外设硬件中断绑定到核心 0 和 1。
 
 将 ROS 2 实时控制节点绑定至隔离核心：
 ```bash

@@ -61,40 +61,40 @@
   - 高吞吐数据流录制：MCAP 追加写容器架构与 Zstandard 工业级无损压缩
 
 - **[第 9 章：质量工程金字塔与 Linux 内核级网络调优](docs/09_testing_qa_and_kernel_tuning.md)**
-+  - 机器人测试金字塔：GTest / Pytest 单元测试与 `launch_testing` 多进程端到端集成测试
-+  - 激光雷达与 4K 相机静默丢包根因复盘：UDP 套接字接收缓冲区溢出（`RcvbufErrors`）
-+  - Linux 内核网络栈 Sysctl 调优模版（`net.core.rmem_max` 扩大至 32MB、积压队列调优）
+  - 机器人测试金字塔：GTest / Pytest 单元测试与 `launch_testing` 多进程端到端集成测试
+  - 激光雷达与 4K 相机静默丢包根因复盘：UDP 套接字接收缓冲区溢出（`RcvbufErrors`）
+  - Linux 内核网络栈 Sysctl 调优模版（`net.core.rmem_max` 扩大至 32MB、积压队列调优）
   - 万兆以太网巨型帧优化（Jumbo Frames MTU 9000），消除 80% IP 分片硬中断开销
 
 - **[第 10 章：集群运维、生产守护进程、Prometheus 可观测性与嵌入式 Linux](docs/10_systemd_observability_and_embedded.md)**
-+  - 生产级 Systemd 守护进程与看门狗监管（`scripts/ros2-robot.service`、Cgroups 配额限制）
-+  - 机器人车队可观测性：Prometheus Metrics Exporter（端口 9100）与 Grafana 监控大屏
-+  - 嵌入式 Linux 裁切与交叉编译：Yocto Project（`meta-ros`）、Sysroot 与 aarch64 构建
-+  - 自动化集群出厂健康体检脚本（`scripts/robot_health_check.sh`）
+  - 生产级 Systemd 守护进程与看门狗监管（`scripts/ros2-robot.service`、Cgroups 配额限制）
+  - 机器人车队可观测性：Prometheus Metrics Exporter（端口 9100）与 Grafana 监控大屏
+  - 嵌入式 Linux 裁切与交叉编译：Yocto Project（`meta-ros`）、Sysroot 与 aarch64 构建
+  - 自动化集群出厂健康体检脚本（`scripts/robot_health_check.sh`）
 
 - **[第 11 章：空间坐标系变换（tf2）与 Linux 高吞吐视觉管道（V4L2 / DMABUF / CUDA）](docs/11_tf2_and_vision_pipelines.md)**
-+  - 空间刚体运动学：齐次变换矩阵 $SE(3)$、四元数计算与万向节死锁规避
-+  - tf2 时空拓扑树：单父节点约束、`/tf_static` 持久化 QoS 与时间旅行（SLERP 球面插值）
-+  - Linux 极速视觉管道：V4L2 ISP 驱动、DMABUF 句柄流转与 CUDA GPU 显存端到端零拷贝
-+  - Linux 终端 tf2 诊断利器：`view_frames`（PDF 拓扑图）、`tf2_echo` 与 `tf2_monitor`
+  - 空间刚体运动学：齐次变换矩阵 $SE(3)$、四元数计算与万向节死锁规避
+  - tf2 时空拓扑树：单父节点约束、`/tf_static` 持久化 QoS 与时间旅行（SLERP 球面插值）
+  - Linux 极速视觉管道：V4L2 ISP 驱动、DMABUF 句柄流转与 CUDA GPU 显存端到端零拷贝
+  - Linux 终端 tf2 诊断利器：`view_frames`（PDF 拓扑图）、`tf2_echo` 与 `tf2_monitor`
 
 - **[第 12 章：复杂任务决策编排（BehaviorTree.CPP）与云端无头仿真（EGL / GPU 容器）](docs/12_behavior_trees_and_cloud_simulation.md)**
-+  - 决策架构演进：有限状态机（FSM）状态爆炸之痛与行为树（Behavior Tree）层级解耦
-+  - BehaviorTree.CPP 核心机制：Tick 调度驱动、黑板（Blackboard）变量共享与 XML 任务解耦
-+  - Linux 云端 3D 仿真与无头渲染：EGL 离屏硬件加速直通、NVIDIA Container Toolkit 配置
-+  - 虚实同构与仿真时钟（Sim-to-Real）：`/clock` 话题同步与超频加速测试验证
+  - 决策架构演进：有限状态机（FSM）状态爆炸之痛与行为树（Behavior Tree）层级解耦
+  - BehaviorTree.CPP 核心机制：Tick 调度驱动、黑板（Blackboard）变量共享与 XML 任务解耦
+  - Linux 云端 3D 仿真与无头渲染：EGL 离屏硬件加速直通、NVIDIA Container Toolkit 配置
+  - 虚实同构与仿真时钟（Sim-to-Real）：`/clock` 话题同步与超频加速测试验证
 
 - **[第 13 章：实时硬件抽象层（ros2_control）与机器人动力学闭环](docs/13_ros2_control_and_kinematics.md)**
-+  - 1kHz 硬实时闭环架构：Controller Manager 实时线程、状态与命令接口指针直写
-+  - 实时编码准则：消灭动态内存分配、规避阻塞互斥锁、无锁队列（Lock-Free RingBuffer）
-+  - 机器人运动学建模：URDF/Xacro 刚体惯量张量矩阵与 `<ros2_control>` 硬件接口契约
-+  - 运行时动态热切换控制器（Zero-Downtime Controller Switching）与 CLI 工具集
+  - 1kHz 硬实时闭环架构：Controller Manager 实时线程、状态与命令接口指针直写
+  - 实时编码准则：消灭动态内存分配、规避阻塞互斥锁、无锁队列（Lock-Free RingBuffer）
+  - 机器人运动学建模：URDF/Xacro 刚体惯量张量矩阵与 `<ros2_control>` 硬件接口契约
+  - 运行时动态热切换控制器（Zero-Downtime Controller Switching）与 CLI 工具集
 
 - **[第 14 章：自主导航全栈（Nav2）与 SLAM 建图定位底层架构](docs/14_nav2_and_slam_architecture.md)**
-+  - 工业移动机器人导航架构：Costmap2D 内存一维数组排布与 Bresenham 光线投射膨胀层
-+  - 全局路径规划（Smac Hybrid A* / NavFn）与高频局部轨迹追踪（DWB / GPU MPPI 控制器）
-+  - 激光雷达 SLAM 建图（扫描匹配与 Ceres 图优化回环）与 AMCL 自适应蒙特卡洛粒子滤波定位
-+  - 工业仓储 AGV 参数调优避坑秘籍：多边形 Footprint、动态障碍物清理与摆脱震荡恢复
+  - 工业移动机器人导航架构：Costmap2D 内存一维数组排布与 Bresenham 光线投射膨胀层
+  - 全局路径规划（Smac Hybrid A* / NavFn）与高频局部轨迹追踪（DWB / GPU MPPI 控制器）
+  - 激光雷达 SLAM 建图（扫描匹配与 Ceres 图优化回环）与 AMCL 自适应蒙特卡洛粒子滤波定位
+  - 工业仓储 AGV 参数调优避坑秘籍：多边形 Footprint、动态障碍物清理与摆脱震荡恢复
 
 - **[第 15 章：工业级音视频流媒体、硬件编解码与多模态交互实战](docs/15_audio_video_and_multimodal_streaming.md)**
   - 视频全链路：V4L2 采集、sensor_msgs/Image 内存步长 (step)、cv_bridge 零拷贝共享 (`toCvShare`)

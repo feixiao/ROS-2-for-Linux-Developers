@@ -164,10 +164,10 @@ ROS 2 原生深度集成了 LTTng 用户态探针（UST - User Space Tracing）�
 
 ### 1. 内置探针点（Built-in Tracepoints）
 在无需修改任何应用代码的前提下，ROS 2 底层自动注入了以下探针：
-+- `ros2:rcl_publish`：话题发布发起时刻。
-+- `ros2:rclcpp_take`：DDS 队列将数据交付给订阅节点的时刻。
-+- `ros2:callback_start` 与 `ros2:callback_end`：每个执行器回调执行的精确起始与结束纳秒级时间戳。
-+- `ros2:executor_wait_for_work`：事件循环进入 epoll 休眠与被唤醒的时刻。
+- `ros2:rcl_publish`：话题发布发起时刻。
+- `ros2:rclcpp_take`：DDS 队列将数据交付给订阅节点的时刻。
+- `ros2:callback_start` 与 `ros2:callback_end`：每个执行器回调执行的精确起始与结束纳秒级时间戳。
+- `ros2:executor_wait_for_work`：事件循环进入 epoll 休眠与被唤醒的时刻。
 
 ### 2. 抓取链路 Trace 数据
 ```bash
@@ -183,8 +183,8 @@ ros2 trace -s autonomous_driving_trace
 
 ### 3. 可视化与瓶颈分析
 生成的二进制 CTF（Common Trace Format）轨迹可直接导入：
-+- **Trace Compass（Eclipse 工业级波形分析器）**：呈现所有线程的调度泳道图、回调耗时甘特图。
-+- **Python `tracetools_analysis`**：通过 Jupyter Notebook 自动统计 P99 延迟分布与长尾抖动成因。
+- **Trace Compass（Eclipse 工业级波形分析器）**：呈现所有线程的调度泳道图、回调耗时甘特图。
+- **Python `tracetools_analysis`**：通过 Jupyter Notebook 自动统计 P99 延迟分布与长尾抖动成因。
 
 ---
 

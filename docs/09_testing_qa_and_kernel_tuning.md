@@ -290,9 +290,9 @@ ip link show dev eth0 | grep mtu
 在机器人多节点持续集成（CI）流水线中，开发者最头疼的往往不是代码报错，而是测试“有时通过、有时超时失败”（Flaky Tests）。
 
 ### 1. Flaky Tests 的底层成因剖析
-+- **DDS 发现握手延迟不可预测**：DDS 的 SPDP 组播自发现并非瞬时完成，受网络抖动与系统调度影响，耗时常在 50ms 到 500ms 之间浮动。如果测试代码直接通过固定的 `sleep(0.1)` 盲猜接收，必然在低配 CI 容器中高频超时挂死。
-+- **多机与并发 CI 端口冲突**：若多个 PR 的 GitHub Actions Runner 在同一物理机或局域网并发执行，且未隔离 `ROS_DOMAIN_ID`，同名测试节点会相互串扰，导致数据包错乱。
-+- **多线程执行器的数据竞争（Data Race）**：使用 `MultiThreadedExecutor` 时，共享状态若未加 `std::mutex` 保护，在高负载下会触发偶发段错误。
+- **DDS 发现握手延迟不可预测**：DDS 的 SPDP 组播自发现并非瞬时完成，受网络抖动与系统调度影响，耗时常在 50ms 到 500ms 之间浮动。如果测试代码直接通过固定的 `sleep(0.1)` 盲猜接收，必然在低配 CI 容器中高频超时挂死。
+- **多机与并发 CI 端口冲突**：若多个 PR 的 GitHub Actions Runner 在同一物理机或局域网并发执行，且未隔离 `ROS_DOMAIN_ID`，同名测试节点会相互串扰，导致数据包错乱。
+- **多线程执行器的数据竞争（Data Race）**：使用 `MultiThreadedExecutor` 时，共享状态若未加 `std::mutex` 保护，在高负载下会触发偶发段错误。
 
 ### 2. 生产级防 Flaky 黄金守则
 1. **绝对禁止硬编码 `sleep()`，改用动态轮询断言（Event Latching）**：

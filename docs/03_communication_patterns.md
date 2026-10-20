@@ -134,6 +134,46 @@ ROS 2 的接口体系（**ROSIDL - ROS Interface Definition Language**）扮演�
 
 ### 1. 接口文件类型与语法结构
 
+ROSIDL 支持三种核心契约定义文件，统一放置在功能包的对应子目录下：
+
+1. **`.msg`（话题数据载荷）**：放置于 `msg/` 目录。
+   - 定义单向流式传输的数据包格式。每行声明一个字段：`类型 名称 [默认值]`；支持基本类型（`int32`, `float64`, `string` 等）、嵌套类型（如 `std_msgs/Header`）、变长与定长数组，以及大写常量声明。
+   ```protobuf
+   # msg/RobotTelemetry.msg 示例
+   std_msgs/Header header
+   string robot_id
+   float32 battery_percentage
+   float64 current_speed
+   bool is_emergency_stopped
+   uint8 STATUS_OK=0
+   uint8 STATUS_WARN=1
+   uint8 STATUS_ERROR=2
+   uint8 status 0
+   ```
+
+2. **`.srv`（服务请求/响应）**：放置于 `srv/` 目录。
+   - 以单个 `---` 分割线将契约划分为两部分：上半部分为请求字段（Request），下半部分为响应字段（Response）。
+   ```protobuf
+   # srv/SetMode.srv 示例
+   string desired_mode
+   ---
+   bool success
+   string message
+   ```
+
+3. **`.action`（长周期动作状态机）**：放置于 `action/` 目录。
+   - 以两个 `---` 分割线将契约严格划分为三段：第一段为目标参数（Goal），第二段为最终执行结果（Result），第三段为周期性过程反馈（Feedback）。
+   ```protobuf
+   # action/NavigatePath.action 示例
+   geometry_msgs/PoseStamped target_pose
+   ---
+   bool success
+   float32 total_distance_traveled
+   ---
+   float32 distance_remaining
+   float32 current_speed
+   ```
+
 ### 2. ROSIDL 编译生成流水线（Under the Hood）
 当你在 `CMakeLists.txt` 中声明 `rosidl_generate_interfaces()` 时，底层实际发生了以下编译链调用：
 

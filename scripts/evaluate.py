@@ -331,7 +331,7 @@ def evaluate_demos():
         results["dockerfiles_total"] += 1
         try:
             content = df.read_text(encoding="utf-8")
-            if "FROM" in content and ("ros:" in content or "ubuntu:" in content):
+            if "FROM" in content and ("ros:" in content or "ubuntu:" in content or "python:" in content):
                 results["dockerfiles_valid"] += 1
         except Exception:
             pass
