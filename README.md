@@ -111,6 +111,26 @@
   - 车载端 GStreamer + LiveKit Agent 极速推流设计与零拷贝接入
   - 双向低延迟控制：WebRTC DataChannel 毫秒级 Twist 遥测与底盘看门狗安全防护
   - Web 远程驾驶舱全套前端接入、仪表盘 HUD 与真实行车流无缝轮播实测
+- **[第 18 章：具身智能教程索引（Dive into Embodied AI Crosswalk）](docs/18_embodied_ai_crosswalk.md)**
+  - 与 [datawhalechina/dive-into-embodied-ai](https://github.com/datawhalechina/dive-into-embodied-ai) 全量交叉引用矩阵
+  - 三层桥接章节导航：感知→决策（第 19 章）、仿真集成（第 20 章）、控制算法（第 21 章）
+  - 80+ 章理论教程与 60+ 章实战目录的完整导航链接
+- **[第 19 章：从感知到决策 — 深度学习模型在 ROS 2 中的生产级集成](docs/19_perception_to_decision_bridge.md)**
+  - 推理引擎异步服务架构（ONNX Runtime / TensorRT + Lifecycle Node + 独立线程池）
+  - 多传感器时空对齐融合（`message_filters::Synchronizer` + tf2 空间投影）
+  - 决策注入 ros2_control 三种路径（Topic / Service / 命令接口指针直写）
+  - 推理服务健康检查、降级策略与 VLA 端到端部署
+- **[第 20 章：仿真框架的程序化集成 — MuJoCo / Isaac Lab 与 ROS 2 桥接](docs/20_simulation_integration_bridge.md)**
+  - 四引擎选型矩阵（MuJoCo / Isaac Lab / Gazebo / PyBullet）
+  - 仿真器即"虚拟硬件接口"：`ros2_control` SystemInterface 对接 `libmujoco.so`，虚实同构零代码修改
+  - `/clock` 时间域、固定步长累积器、超频运行与常见坑位
+  - Sim2Real 最后一公里：域随机化、obs/action 产物契约、四阶段验证路径
+- **[第 21 章：控制算法注入 ros2_control — 从 PID 到 MPC 与阻抗控制的工程落地](docs/21_control_algorithm_bridge.md)**
+  - 控制律实时性分级：哪些算法进 1kHz 插件、哪些必须外环化
+  - 增量式 PID + back-calculation 抗饱和 + 正弦扫频辨识整定流程
+  - 三次多项式时间缩放轨迹跟踪与 S 曲线 jerk 约束
+  - 6 维笛卡尔阻抗控制（预计算逆矩阵，单次 < 10µs）与导纳控制选型
+  - MPC 求解线程外环部署：热启动、mlockall 工作集、求解失败回退
 ---
 
 ## 🛠️ 配套工业级 Demo 工程
