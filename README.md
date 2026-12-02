@@ -131,6 +131,11 @@
   - 三次多项式时间缩放轨迹跟踪与 S 曲线 jerk 约束
   - 6 维笛卡尔阻抗控制（预计算逆矩阵，单次 < 10µs）与导纳控制选型
   - MPC 求解线程外环部署：热启动、mlockall 工作集、求解失败回退
+- **[第 22 章：开源方案拆解——opentera-webrtc-ros 架构、实现与时延评估](docs/22_opentera_webrtc_ros_analysis.md)**
+  - 整体架构与 8 个 ROS 2 功能包 / 3 个 Git Submodule 全景拆解
+  - 核心机制：原生 `libwebrtc` + GStreamer 桥接、2D 地图视频化、`small_yunet` 卡尔曼人脸裁剪、Qt 机载端与 OpenTera 云端接入
+  - 测试数据与时延剖析：官方 `face_cropping` 基准、社区 5G 实测（150–200 ms vs 50–60 ms）
+  - 源码级 5 层时延优化空间，以及上游为何未将其设为默认方案的工程权衡
 ---
 
 ## 🛠️ 配套工业级 Demo 工程
