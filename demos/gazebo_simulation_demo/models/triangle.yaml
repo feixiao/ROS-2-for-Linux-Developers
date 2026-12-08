@@ -1,0 +1,10 @@
+# Simple triangle model for Gazebo
+# Used for testing sensor detection
+
+triangle:
+  base_link:
+    visual:
+      geometry:
+        mesh:
+          filename: package://gazebo_simulation_demo/models/triangle.stl
+          scale: [1.0, 1.0, 1.0]
